@@ -41,13 +41,15 @@ const CONFIG = {
   // ----------------------------------------------------------
   // 3. COSTO DE DELIVERY (solo Lima)
   // ----------------------------------------------------------
-  // Envío GRATIS tanto a Lima como a Provincia.
+  // LIMA: se suma este delivery al total del formulario (solo se
+  // muestra en el resumen final y en el mensaje de WhatsApp).
+  // PROVINCIA: no se suma nada (se coordina el adelanto por WhatsApp).
   // Los pedidos a LIMA no suman ningún costo de delivery (se paga
   // contraentrega, junto con el producto, sin cargo extra).
   // Los pedidos a PROVINCIA tampoco suman nada aquí: el flete de
   // Shalom está incluido; solo se coordina un pequeño adelanto de
   // S/ 20 por WhatsApp y la diferencia se paga al recoger.
-  COSTO_ENVIO_LIMA: 0.00,
+  COSTO_ENVIO_LIMA: 10.00,
 
   // ----------------------------------------------------------
   // 4. OPCIONES DEL CHECKOUT
