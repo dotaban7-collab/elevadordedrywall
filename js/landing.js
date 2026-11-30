@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // EDITAR: si cambias el precio regular o el tachado en config.js,
     // actualiza también este porcentaje del badge de descuento.
     var badgeEl = document.getElementById("barra-fija-badge");
-    if (badgeEl) badgeEl.textContent = "-15%";
+    if (badgeEl) badgeEl.textContent = "-" + Math.round((1 - CONFIG.PRECIO_REGULAR / CONFIG.PRECIO_TACHADO) * 100) + "%";
   }
 
   // Inicializar barra fija con valores por defecto

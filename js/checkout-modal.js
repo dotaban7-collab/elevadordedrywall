@@ -92,6 +92,7 @@ const CheckoutModal = (function () {
   function mostrarExito() {
     $("#modal-checkout-formulario").style.display = "none";
     $("#modal-checkout-exito").classList.add("visible");
+    modoTarjeta(true);
   }
 
   // ----------------------------------------------------------
@@ -105,6 +106,20 @@ const CheckoutModal = (function () {
     const resto = document.getElementById("modal-checkout-resto");
     if (paso1) paso1.style.display = "flex";
     if (resto) resto.style.display = "none";
+    modoTarjeta(true);
+  }
+
+  // El paso de destino (y la pantalla final) se ven como tarjeta
+  // centrada encima de la landing; el formulario usa la pantalla
+  // completa en el celular.
+  function modoTarjeta(activo) {
+    const overlay = document.getElementById("modal-checkout-overlay");
+    const modal = document.querySelector(".modal-checkout");
+    if (overlay) overlay.classList.toggle("modal-overlay--tarjeta", activo);
+    if (modal) {
+      modal.classList.toggle("modal-checkout--tarjeta", activo);
+      modal.scrollTop = 0;
+    }
   }
 
   function elegirDestinoInicial(tipo) {
@@ -114,6 +129,7 @@ const CheckoutModal = (function () {
     const resto = document.getElementById("modal-checkout-resto");
     if (paso1) paso1.style.display = "none";
     if (resto) resto.style.display = "block";
+    modoTarjeta(false);
 
     // Volver a subir al tope del modal para que el cliente vea el
     // formulario desde el principio (Nombre completo, etc.)
@@ -458,7 +474,7 @@ const CheckoutModal = (function () {
     const estado = document.getElementById("mapa-estado");
     const btnConf = document.getElementById("btn-confirmar-ubicacion");
     if (estado) {
-      estado.textContent = "Ubicación lista — tocá Confirmar";
+      estado.textContent = "Ubicación lista — toca Confirmar";
       estado.classList.remove("mapa-entrega__estado--ok");
     }
     if (btnConf) btnConf.classList.add("mapa-entrega__confirmar--activo");
@@ -525,7 +541,7 @@ const CheckoutModal = (function () {
     }
 
     const estado = document.getElementById("mapa-estado");
-    if (estado) estado.textContent = "Ahora ajustá el pin a tu puerta y tocá Confirmar";
+    if (estado) estado.textContent = "Ahora ajusta el pin a tu puerta y toca Confirmar";
   }
 
   function buscarDireccionEnMapa() {
@@ -551,7 +567,7 @@ const CheckoutModal = (function () {
         if (!data || data.length === 0) {
           lista.style.display = "none";
           lista.innerHTML = "";
-          if (estado) estado.textContent = "No aparece. Buscá solo la calle/distrito, o arrastrá el pin a mano.";
+          if (estado) estado.textContent = "No aparece. Busca solo la calle/distrito, o arrastra el pin a mano.";
           return;
         }
         lista.innerHTML = "";
@@ -565,7 +581,7 @@ const CheckoutModal = (function () {
           lista.appendChild(li);
         });
         lista.style.display = "block";
-        if (estado) estado.textContent = "Tocá la dirección correcta de la lista";
+        if (estado) estado.textContent = "Toca la dirección correcta de la lista";
       })
       .catch(function () {
         if (estado) estado.textContent = "No se pudo buscar";
