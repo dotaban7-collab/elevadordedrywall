@@ -195,7 +195,7 @@ const CheckoutModal = (function () {
     if (tipoEnvioActual === "lima") {
       lineaEnvio.textContent = costoEnvio > 0 ? formatearMoneda(costoEnvio) : "Contraentrega";
     } else {
-      lineaEnvio.textContent = "Por Shalom (adelanto S/ 20 + diferencia al recoger)";
+      lineaEnvio.textContent = "Por Shalom · pagas al recoger";
     }
 
     $("#resumen-total-valor").textContent = formatearMoneda(total);
@@ -302,7 +302,7 @@ const CheckoutModal = (function () {
       lineas.push("Departamento: " + datos.departamento);
       lineas.push("Ciudad/Destino: " + datos.ciudadDestino);
       lineas.push("Sede Shalom más cercana: " + datos.sedeShalom);
-      lineas.push("Flete: adelanto de S/ 20 por WhatsApp + diferencia al recoger en Shalom");
+      lineas.push("Pago: al momento del recojo en Shalom (sin adelanto)");
     }
 
     lineas.push("");
